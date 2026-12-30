@@ -1,0 +1,11 @@
+{
+  "name": "gym",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && node scripts/build.ts",
+    "shots": "node scripts/shots.ts"
+  },
+  "dependencies": { "@fontsource/outfit": "5.3.0", "three": "0.180.0" },
+  "devDependencies": { "@types/node": "26.6.5", "@types/three": "0.180.0", "esbuild": "0.25.10", "typescript": "5.9.3" }
+}

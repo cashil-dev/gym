@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chest fly: set-up and form in 3D</title>
+<meta name="description" content="How to set up and do the machine chest fly, in 3D: seat height, start position, shoulders, and the two mistakes to avoid.">
+<link rel="stylesheet" href="fonts.css">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:500 17px/1.4 Outfit,system-ui,sans-serif;background:#fff;color:#14213a;overflow-x:clip}
+section{position:relative;height:100svh;min-height:600px;overflow:hidden}
+.view{position:absolute;inset:0}
+canvas{display:block}
+header{position:absolute;inset:0 0 auto;padding:28px 24px;pointer-events:none;max-width:1240px;margin:auto}
+h1,h2{margin:0;font-weight:700;font-size:clamp(34px,5vw,52px);line-height:1.05;text-wrap:balance}
+p{margin:8px 0 0;max-width:30ch}
+#machine,#setup{color:#fff;background:#1f4d8f}
+#above{color:#fff;background:#101a30}
+nav{position:absolute;inset:auto 0 0;display:flex;justify-content:center;gap:28px;padding:20px 16px 30px}
+button{all:unset;cursor:pointer;min-height:48px;display:grid;place-items:center;font-weight:700;font-size:18px;opacity:.62;border-bottom:4px solid transparent;text-align:center}
+button[aria-pressed=true]{opacity:1;border-color:currentColor}
+button:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.say{display:none}
+.state{font-weight:700;font-size:20px;color:#ffd23f}
+.state.right{color:#fff}
+section[data-step=seat] .seat,section[data-step=handles] .handles,section[data-step=shoulders] .shoulders,section[data-fault=none] .none,section[data-fault=shoulder] .shoulder,section[data-fault=elbow] .elbow{display:block}
+footer{max-width:1240px;margin:auto;padding:36px 24px 48px;font-size:16px}
+footer p{max-width:60ch}
+footer a{color:inherit;text-underline-offset:3px}
+</style>
+</head><body>
+<section id="setup" data-step="seat"><div class="view"></div>
+<header><h1>Chest fly</h1><p class="say seat">Move the seat until the handles are at chest height.</p><p class="say handles">Start with the handles in line with your shoulders, not behind them.</p><p class="say shoulders">Sit against the pad. Pull your shoulder blades back and down.</p><p class="state" aria-hidden="true"></p></header>
+<nav><button data-step="seat" aria-pressed="true">1. Seat</button><button data-step="handles" aria-pressed="false">2. Handles</button><button data-step="shoulders" aria-pressed="false">3. Shoulders</button></nav></section>
+<section id="machine" data-fault="none"><div class="view"></div>
+<header><h2>The movement</h2><p class="say none">Bring your upper arms together. Shoulders stay on the pad.</p><p class="say shoulder">Your shoulders roll forward, so your chest shortens less.</p><p class="say elbow">Your elbows drop out of line with the handles.</p></header>
+<nav><button data-fault="none" aria-pressed="true">Good</button><button data-fault="shoulder" aria-pressed="false">Shoulders roll</button><button data-fault="elbow" aria-pressed="false">Elbows drop</button></nav></section>
+<section id="above" data-fault="none"><div class="view"></div>
+<header><h2>From above</h2><p class="say none">Your shoulders stay behind the line.</p><p class="say shoulder">Your shoulders cross the line, so your chest shortens less.</p></header>
+<nav><button data-fault="none" aria-pressed="true">Good</button><button data-fault="shoulder" aria-pressed="false">Shoulders roll</button></nav></section>
+<footer><p>The set-up comes from <a href="https://puregym.com/exercises/chest/chest-fly/machine-fly">PureGym</a>, the <a href="https://kb.cybexintl.com/Owners_Manuals/Strength/Life_Fitness_Insignia_Series_Owners_Manual_9481201_Rev_BE.pdf">Life Fitness manual</a> and <a href="https://www.youtube.com/watch?v=-EIhKMDSjBY">Jeff Nippard</a>.</p><p>The two mistakes come from <a href="https://www.tiktok.com/@robindonk/video/7722932503945760039">RobinDonk</a>. <a href="https://puregym.com/exercises/chest/chest-fly/machine-fly">PureGym</a> also says to keep the shoulders back.</p><p>Body: adapted from human-muscle-rig © 2026 <a href="https://github.com/robin38n/human-muscle-rig">Robin Neubauer</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Adapted from <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/">BodyParts3D</a>, © The Database Center for Life Science, licensed under CC Attribution 4.0 International. The pose and colours are changed here.</p></footer>
+<script type="module" src="app.js"></script>
+</body></html>
